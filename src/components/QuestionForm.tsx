@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/card";
 import { showError, showLoading, dismissToast } from "@/utils/toast";
 
-const API_URL = "https://BoranC-n8n-free.hf.space/webhook-test/4fb36f21-5e1c-46b0-b977-471fca32e9e3";
+const API_URL = "https://BoranC-n8n-free.hf.space/webhook/4fb36f21-5e1c-46b0-b977-471fca32e9e3";
 
 const QuestionForm = () => {
   const [topic, setTopic] = useState<string>("");

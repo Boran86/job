@@ -3,11 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dyad-generated-app</title>
+    <title>AI Interview Assistant</title>
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
-
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div class="container">
+      <h1>AI Interview Assistant</h1>
+
+      <div id="initial-setup" class="setup-section">
+        <p>Please provide your resume and the job description to start the conversation.</p>
+        <div class="input-group">
+          <label for="resume-input">Your Resume (paste text here):</label>
+          <textarea id="resume-input" rows="10" placeholder="Paste your resume text here..."></textarea>
+        </div>
+        <div class="input-group">
+          <label for="job-description-input">Job Description (paste text here):</label>
+          <textarea id="job-description-input" rows="10" placeholder="Paste the job description here..."></textarea>
+        </div>
+        <button id="start-chat-button">Start Conversation</button>
+      </div>
+
+      <div id="chat-interface" class="chat-section hidden">
+        <div id="chat-display" class="chat-display"></div>
+        <div class="chat-input-area">
+          <input type="text" id="user-input" placeholder="Type your message..." />
+          <button id="send-button">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/script.js"></script>
   </body>
 </html>

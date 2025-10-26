@@ -25,10 +25,15 @@
 
       <div id="chat-interface" class="chat-section hidden">
         <div id="chat-display" class="chat-display"></div>
+        <div id="loading-indicator" class="loading-indicator hidden">
+          <div class="spinner"></div>
+          <span>AI is thinking...</span>
+        </div>
         <div class="chat-input-area">
           <input type="text" id="user-input" placeholder="Type your message..." />
           <button id="send-button">Send</button>
         </div>
+        <button id="new-chat-button" class="new-chat-button">New Chat</button>
       </div>
     </div>
 

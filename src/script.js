@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const chatDisplay = document.getElementById('chat-display');
   const userInput = document.getElementById('user-input');
   const sendButton = document.getElementById('send-button');
+  const loadingIndicator = document.getElementById('loading-indicator');
+  const newChatButton = document.getElementById('new-chat-button');
 
   const API_ENDPOINT = 'https://BoranC-n8n-free.hf.space/webhook/d05757c2-2919-43f6-86f1-74b92334da60';
 
@@ -23,11 +25,20 @@ document.addEventListener('DOMContentLoaded', () => {
     chatDisplay.scrollTop = chatDisplay.scrollHeight; // Auto-scroll to bottom
   }
 
+  function showLoading(show) {
+    if (show) {
+      loadingIndicator.classList.remove('hidden');
+    } else {
+      loadingIndicator.classList.add('hidden');
+    }
+  }
+
   async function sendMessageToAI(message) {
     addMessageToChat(message, 'user');
     userInput.value = '';
     sendButton.disabled = true;
     userInput.disabled = true;
+    showLoading(true); // Show loading indicator
 
     conversationHistory.push({ role: 'user', content: message });
 
@@ -60,7 +71,23 @@ document.addEventListener('DOMContentLoaded', () => {
       sendButton.disabled = false;
       userInput.disabled = false;
       userInput.focus();
+      showLoading(false); // Hide loading indicator
     }
+  }
+
+  function resetChat() {
+    conversationHistory = [];
+    resumeText = '';
+    jobDescriptionText = '';
+    resumeInput.value = '';
+    jobDescriptionInput.value = '';
+    chatDisplay.innerHTML = ''; // Clear chat messages
+    initialSetupSection.classList.remove('hidden');
+    chatInterfaceSection.classList.add('hidden');
+    userInput.value = '';
+    sendButton.disabled = false;
+    userInput.disabled = false;
+    showLoading(false);
   }
 
   startChatButton.addEventListener('click', () => {
@@ -91,4 +118,6 @@ document.addEventListener('DOMContentLoaded', () => {
       sendButton.click();
     }
   });
+
+  newChatButton.addEventListener('click', resetChat);
 });
